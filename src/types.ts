@@ -60,11 +60,14 @@ export interface JobOpening {
   /** Optional fuller advert, shown when the listing is opened. */
   intro?: string;
   employment?: 'Full-Time' | 'Part-Time';
-  /** Gross annual salary in GBP. */
-  salaryPerYear?: number;
+  /** Gross annual salary in GBP: a single figure, or a range when `max` is given. */
+  salary?: { min: number; max?: number };
   hoursPerWeek?: number;
   reportsTo?: string;
   requirements?: string[];
+  benefits?: string[];
+  /** Closing lines of the advert, e.g. "Salary depends on experience." */
+  notes?: string[];
   /**
    * ISO date the advert was published. Only listings with a date get JobPosting structured
    * data (Google for Jobs); remove the listing once the role is filled.

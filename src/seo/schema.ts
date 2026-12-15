@@ -156,10 +156,12 @@ const htmlList = (title: string, items: string[]) =>
 /** Google for Jobs listing, built from the same data the Careers page shows. */
 function jobPostingSchema(job: JobOpening): Json {
   const description = [
-    `<p>${escapeHtml(job.intro ?? job.summary)}</p>`,
+    (job.intro ?? job.summary).split('\n\n').map((para) => `<p>${escapeHtml(para)}</p>`).join(''),
     job.reportsTo ? `<p>Reports to: ${escapeHtml(job.reportsTo)}</p>` : '',
     htmlList('Key Responsibilities', job.responsibilities),
     job.requirements ? htmlList('Skills and Experience', job.requirements) : '',
+    job.benefits ? htmlList('What We Offer', job.benefits) : '',
+    ...(job.notes ?? []).map((note) => `<p>${escapeHtml(note)}</p>`),
     job.contact.email ? `<p>To apply, email your CV to ${escapeHtml(job.contact.email)}${job.contact.phone ? ` or message us on WhatsApp at ${escapeHtml(job.contact.phone)}` : ''}.</p>` : '',
   ].join('');
   return {
@@ -179,12 +181,14 @@ function jobPostingSchema(job: JobOpening): Json {
     jobLocation: { '@type': 'Place', address: postalAddress },
     directApply: false,
     ...(job.employment ? { employmentType: job.employment === 'Full-Time' ? 'FULL_TIME' : 'PART_TIME' } : {}),
-    ...(job.salaryPerYear
+    ...(job.salary
       ? {
           baseSalary: {
             '@type': 'MonetaryAmount',
             currency: 'GBP',
-            value: { '@type': 'QuantitativeValue', value: job.salaryPerYear, unitText: 'YEAR' },
+            value: job.salary.max
+              ? { '@type': 'QuantitativeValue', minValue: job.salary.min, maxValue: job.salary.max, unitText: 'YEAR' }
+              : { '@type': 'QuantitativeValue', value: job.salary.min, unitText: 'YEAR' },
           },
         }
       : {}),

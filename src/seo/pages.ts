@@ -107,7 +107,7 @@ export const PAGES: Record<string, PageSeo> = {
   },
   '/careers': {
     title: 'Careers: Restaurant Jobs in Ilford | Yummy Dosa',
-    description: `Now hiring at Yummy Dosa, Ilford: ${jobsSummary} in our kitchen and dining room. See each role and how to apply.`,
+    description: `Now hiring at Yummy Dosa, Ilford: ${jobsSummary}. See each role and how to apply.`,
     ...DEFAULT_OG,
     breadcrumb: 'Careers',
   },

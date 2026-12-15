@@ -9,7 +9,9 @@ import { EASE_OUT } from '../components/motion/variants';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { JOB_OPENINGS } from '../data/content';
 
-const formatSalary = (gbp: number) => `£${gbp.toLocaleString('en-GB')} gross per year`;
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+const formatSalary = ({ min, max }: { min: number; max?: number }) =>
+  `${gbp(min)}${max ? ` – ${gbp(max)}` : ''} gross per year`;
 
 /** A titled bullet list inside an open job card. */
 const JobList: React.FC<{ title: string; items: string[] }> = ({ title, items }) => (
@@ -39,11 +41,11 @@ const JobCard: React.FC<{ job: (typeof JOB_OPENINGS)[number] }> = ({ job }) => {
         <div>
           <h2 className="font-bold text-stone-900 text-lg">{job.title}</h2>
           <p className="text-stone-500 text-sm mt-1">{job.summary}</p>
-          {(job.employment || job.salaryPerYear) && (
+          {(job.employment || job.salary) && (
             <p className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
               {job.employment && <span className="px-2.5 py-1 rounded-full bg-[#133527]/5 text-[#133527]">{job.employment}</span>}
-              {job.salaryPerYear && (
-                <span className="px-2.5 py-1 rounded-full bg-[#133527]/5 text-[#133527]">{formatSalary(job.salaryPerYear)}</span>
+              {job.salary && (
+                <span className="px-2.5 py-1 rounded-full bg-[#133527]/5 text-[#133527]">{formatSalary(job.salary)}</span>
               )}
             </p>
           )}
@@ -63,13 +65,15 @@ const JobCard: React.FC<{ job: (typeof JOB_OPENINGS)[number] }> = ({ job }) => {
             className="overflow-hidden"
           >
             <div className="px-6 pb-6 border-t border-stone-100 pt-5 space-y-4">
-              {job.intro && <p className="text-stone-600 text-sm leading-relaxed">{job.intro}</p>}
-              {(job.salaryPerYear || job.hoursPerWeek || job.reportsTo) && (
+              {job.intro?.split('\n\n').map((para) => (
+                <p key={para} className="text-stone-600 text-sm leading-relaxed">{para}</p>
+              ))}
+              {(job.salary || job.hoursPerWeek || job.reportsTo) && (
                 <dl className="grid sm:grid-cols-3 gap-3 text-sm">
-                  {job.salaryPerYear && (
+                  {job.salary && (
                     <div className="flex items-start gap-2">
                       <PoundSterling className="w-4 h-4 text-[#D9531E] mt-0.5 shrink-0" />
-                      <div><dt className="text-stone-400 text-xs">Salary</dt><dd className="text-stone-700 font-medium">{formatSalary(job.salaryPerYear)}</dd></div>
+                      <div><dt className="text-stone-400 text-xs">Salary</dt><dd className="text-stone-700 font-medium">{formatSalary(job.salary)}</dd></div>
                     </div>
                   )}
                   {job.hoursPerWeek && (
@@ -88,11 +92,21 @@ const JobCard: React.FC<{ job: (typeof JOB_OPENINGS)[number] }> = ({ job }) => {
               )}
               <JobList title={job.requirements ? 'Key Responsibilities' : 'Responsibilities'} items={job.responsibilities} />
               {job.requirements && <JobList title="Skills and Experience" items={job.requirements} />}
+              {job.benefits && <JobList title="What We Offer" items={job.benefits} />}
+              {job.notes?.map((note) => (
+                <p key={note} className="text-stone-500 text-sm italic">{note}</p>
+              ))}
               <div className="pt-4 border-t border-stone-100 space-y-4 text-sm">
                 <span className="flex items-center gap-1.5 text-stone-500">
                   <MapPin className="w-4 h-4 text-[#D9531E]" />
                   {job.location}
                 </span>
+                {job.contact.name && (
+                  <p className="text-stone-600">
+                    Contact: <span className="font-semibold text-stone-800">{job.contact.name}</span>
+                    {job.contact.phone && <> ({job.contact.phone})</>}
+                  </p>
+                )}
                 {job.intro && job.contact.email && (
                   <p className="text-stone-600">
                     {job.contact.phone ? 'Apply on WhatsApp, or email your CV to' : 'To apply, email your CV to'}{' '}
