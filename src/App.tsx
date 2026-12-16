@@ -6,7 +6,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
-import { OrderModalProvider } from './context/OrderModalContext';
 import HomePage from './pages/HomePage';
 
 // The homepage ships in the main bundle (it's where most visits land); every other
@@ -29,8 +28,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 /** The route tree, shared by the browser (BrowserRouter) and the prerenderer (StaticRouter, src/entry-server.tsx). */
 export function AppRoutes() {
   return (
-    <OrderModalProvider>
-      <Routes>
+    <Routes>
         {/* Full-screen embedded ordering -- outside the site chrome */}
         <Route
           path="orderfromus"
@@ -55,8 +53,7 @@ export function AppRoutes() {
           <Route path="photo-credits" element={<PhotoCreditsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
-      </Routes>
-    </OrderModalProvider>
+    </Routes>
   );
 }
 

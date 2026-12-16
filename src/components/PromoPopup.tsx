@@ -71,7 +71,7 @@ export const PromoPopup: React.FC = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: EASE_OUT }}
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-5 sm:p-4 bg-black/60 backdrop-blur-sm"
           onClick={close}
         >
           <motion.div
@@ -79,7 +79,7 @@ export const PromoPopup: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={SPRING_SHEET}
-            className="bg-[#FFFDF7] rounded-t-3xl sm:rounded-3xl max-w-lg w-full shadow-2xl relative border border-[#F3E5C8] overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="bg-[#FFFDF7] rounded-3xl max-w-[22rem] sm:max-w-lg w-full shadow-2xl relative border border-[#F3E5C8] overflow-hidden max-h-[85dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
             onPointerDown={() => setPaused(true)}
           >
@@ -88,7 +88,7 @@ export const PromoPopup: React.FC = () => {
               transition={SPRING_SNAPPY}
               onClick={close}
               aria-label="Close offers"
-              className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/90 text-stone-600 hover:text-stone-900 hover:bg-white transition-colors cursor-pointer shadow-sm"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 rounded-full bg-white/90 text-stone-600 hover:text-stone-900 hover:bg-white transition-colors cursor-pointer shadow-sm"
             >
               <X className="w-5 h-5" />
             </motion.button>
@@ -102,23 +102,23 @@ export const PromoPopup: React.FC = () => {
                 transition={{ duration: 0.3, ease: EASE_OUT }}
               >
                 {/* Image header with title + price badge */}
-                <div className="relative aspect-[16/9] w-full">
+                <div className="relative aspect-[2/1] sm:aspect-[16/9] w-full">
                   <DishImage demoKey={promo.demoKey} alt={promo.title} className="w-full h-full object-cover" priority />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#133527] via-[#133527]/40 to-transparent" />
-                  <div className="absolute bottom-4 left-5 right-28 text-white">
-                    <span className="font-script italic text-[#E5A33D] text-lg sm:text-xl">{promo.eyebrow}</span>
-                    <h2 className="font-serif text-3xl sm:text-4xl font-bold leading-tight">{promo.title}</h2>
+                  <div className="absolute bottom-3 sm:bottom-4 left-4 sm:left-5 right-24 sm:right-28 text-white">
+                    <span className="font-script italic text-[#E5A33D] text-base sm:text-xl">{promo.eyebrow}</span>
+                    <h2 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">{promo.title}</h2>
                   </div>
-                  <div className="absolute -bottom-6 right-5 w-24 h-24 rounded-full bg-gradient-to-br from-[#F3C75A] to-[#E8B93B] ring-4 ring-[#FFFDF7] shadow-lg shadow-amber-500/40 flex flex-col items-center justify-center text-stone-900 leading-none animate-badge-grow-shrink">
+                  <div className="absolute -bottom-5 sm:-bottom-6 right-4 sm:right-5 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#F3C75A] to-[#E8B93B] ring-4 ring-[#FFFDF7] shadow-lg shadow-amber-500/40 flex flex-col items-center justify-center text-stone-900 leading-none animate-badge-grow-shrink">
                     <span className="text-[10px] font-bold uppercase tracking-wide">Just</span>
-                    <span className="text-2xl font-extrabold mt-0.5">{promo.adultPrice}</span>
+                    <span className="text-xl sm:text-2xl font-extrabold mt-0.5">{promo.adultPrice}</span>
                     <span className="text-[10px] font-bold uppercase tracking-wide mt-0.5">Adults</span>
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 pt-8 space-y-4">
+                <div className="p-4 sm:p-6 pt-7 sm:pt-8 space-y-3 sm:space-y-4">
                   {/* When */}
-                  <div className="flex flex-wrap gap-2 pr-24">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pr-20 sm:pr-24">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1b4332] text-white text-xs font-bold">
                       <CalendarDays className="w-3.5 h-3.5" />
                       {promo.days}
@@ -141,7 +141,7 @@ export const PromoPopup: React.FC = () => {
                       {promo.items.map((item) => (
                         <span
                           key={item}
-                          className="px-2.5 py-1 rounded-full bg-amber-50 text-[#BC3908] text-[11px] font-bold border border-amber-100"
+                          className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-50 text-[#BC3908] text-[10px] sm:text-[11px] font-bold border border-amber-100"
                         >
                           {item}
                         </span>
@@ -160,13 +160,13 @@ export const PromoPopup: React.FC = () => {
             </AnimatePresence>
 
             {/* Actions + slide dots */}
-            <div className="px-5 sm:px-6 pb-6 space-y-4">
-              <div className="flex flex-col sm:flex-row gap-3">
+            <div className="px-4 sm:px-6 pb-4 sm:pb-6 space-y-3 sm:space-y-4">
+              <div className="flex flex-row gap-2 sm:gap-3">
                 <motion.div whileTap={{ scale: 0.96 }} transition={SPRING_SNAPPY} className="flex-1">
                   <Link
                     to="/book-a-table"
                     onClick={close}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#D9531E] hover:bg-[#BC3908] text-white text-sm font-bold transition-colors shadow-md"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 sm:py-3 rounded-full bg-[#D9531E] hover:bg-[#BC3908] text-white text-sm font-bold transition-colors shadow-md"
                   >
                     <span>Book a Table</span>
                     <ArrowRight className="w-4 h-4" />
@@ -176,7 +176,7 @@ export const PromoPopup: React.FC = () => {
                   whileTap={{ scale: 0.96 }}
                   transition={SPRING_SNAPPY}
                   onClick={close}
-                  className="flex-1 py-3 rounded-full border-2 border-[#1b4332] text-[#1b4332] hover:bg-[#1b4332] hover:text-white text-sm font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 sm:py-3 rounded-full border-2 border-[#1b4332] text-[#1b4332] hover:bg-[#1b4332] hover:text-white text-sm font-bold transition-colors cursor-pointer"
                 >
                   Maybe Later
                 </motion.button>

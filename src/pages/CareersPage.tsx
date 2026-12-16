@@ -12,6 +12,8 @@ import { JOB_OPENINGS } from '../data/content';
 const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
 const formatSalary = ({ min, max }: { min: number; max?: number }) =>
   `${gbp(min)}${max ? ` – ${gbp(max)}` : ''} gross per year`;
+const salaryLabel = (job: { salary?: { min: number; max?: number }; salaryText?: string }) =>
+  job.salary ? formatSalary(job.salary) : job.salaryText;
 
 /** A titled bullet list inside an open job card. */
 const JobList: React.FC<{ title: string; items: string[] }> = ({ title, items }) => (
@@ -41,11 +43,11 @@ const JobCard: React.FC<{ job: (typeof JOB_OPENINGS)[number] }> = ({ job }) => {
         <div>
           <h2 className="font-bold text-stone-900 text-lg">{job.title}</h2>
           <p className="text-stone-500 text-sm mt-1">{job.summary}</p>
-          {(job.employment || job.salary) && (
+          {(job.employment || salaryLabel(job)) && (
             <p className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
               {job.employment && <span className="px-2.5 py-1 rounded-full bg-[#133527]/5 text-[#133527]">{job.employment}</span>}
-              {job.salary && (
-                <span className="px-2.5 py-1 rounded-full bg-[#133527]/5 text-[#133527]">{formatSalary(job.salary)}</span>
+              {salaryLabel(job) && (
+                <span className="px-2.5 py-1 rounded-full bg-[#133527]/5 text-[#133527]">{salaryLabel(job)}</span>
               )}
             </p>
           )}
@@ -68,12 +70,12 @@ const JobCard: React.FC<{ job: (typeof JOB_OPENINGS)[number] }> = ({ job }) => {
               {job.intro?.split('\n\n').map((para) => (
                 <p key={para} className="text-stone-600 text-sm leading-relaxed">{para}</p>
               ))}
-              {(job.salary || job.hoursPerWeek || job.reportsTo) && (
+              {(salaryLabel(job) || job.hoursPerWeek || job.reportsTo) && (
                 <dl className="grid sm:grid-cols-3 gap-3 text-sm">
-                  {job.salary && (
+                  {salaryLabel(job) && (
                     <div className="flex items-start gap-2">
                       <PoundSterling className="w-4 h-4 text-[#D9531E] mt-0.5 shrink-0" />
-                      <div><dt className="text-stone-400 text-xs">Salary</dt><dd className="text-stone-700 font-medium">{formatSalary(job.salary)}</dd></div>
+                      <div><dt className="text-stone-400 text-xs">Salary</dt><dd className="text-stone-700 font-medium">{salaryLabel(job)}</dd></div>
                     </div>
                   )}
                   {job.hoursPerWeek && (
@@ -166,7 +168,7 @@ export default function CareersPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-4">
         <Reveal className="flex items-center gap-2 text-stone-500 text-sm mb-6">
           <Briefcase className="w-4 h-4" />
-          <span>{JOB_OPENINGS.length} current openings</span>
+          <span>2 current openings</span>
         </Reveal>
         <StaggerGroup className="space-y-4" stagger={0.08}>
           {JOB_OPENINGS.map((job) => (

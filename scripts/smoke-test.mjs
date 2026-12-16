@@ -157,11 +157,11 @@ console.log(`Smoke testing ${BASE_URL}\n\nRoutes:`);
 for (const vp of Object.keys(VIEWPORTS)) for (const route of ROUTES) await checkRoute(browser, route, vp);
 
 console.log('\nFlows:');
-await checkForm(browser, '/book-a-table', fillRequired, '442086373026');
-await checkForm(browser, '/contact', fillRequired, '442086373026');
+await checkForm(browser, '/book-a-table', fillRequired, '447776675146');
+await checkForm(browser, '/contact', fillRequired, '447776675146');
 await checkForm(browser, '/banquet-hall', fillRequired, '447776675146');
 await checkForm(browser, '/catering', fillRequired, '447776675146');
-await checkForm(browser, '/franchise', fillRequired, '447525795805');
+await checkForm(browser, '/franchise', fillRequired, '447776675146');
 
 {
   const { context, page } = await newPage(browser, VIEWPORTS.desktop);

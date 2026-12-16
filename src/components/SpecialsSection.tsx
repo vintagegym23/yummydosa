@@ -1,19 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Sparkles, ArrowRight, Leaf } from 'lucide-react';
 import { motion } from 'motion/react';
 import { SIGNATURE_DISHES } from '../data/menu';
-import { MenuCatalogItem } from '../types';
 import { DishImage } from './DishImage';
 import { Reveal } from './motion/Reveal';
 import { StaggerGroup, StaggerItem } from './motion/Stagger';
 import { SPRING_SNAPPY } from './motion/variants';
 
-interface SpecialsSectionProps {
-  onSelectSpecial?: (special: MenuCatalogItem) => void;
-}
-
-export const SpecialsSection: React.FC<SpecialsSectionProps> = ({ onSelectSpecial }) => {
+/** Signature dishes; tapping one goes to the Order Online page. */
+export const SpecialsSection: React.FC = () => {
+  const navigate = useNavigate();
   return (
     <section
       id="specials"
@@ -44,7 +41,7 @@ export const SpecialsSection: React.FC<SpecialsSectionProps> = ({ onSelectSpecia
               <motion.div
                 whileTap={{ scale: 0.96 }}
                 transition={SPRING_SNAPPY}
-                onClick={() => onSelectSpecial && onSelectSpecial(item)}
+                onClick={() => navigate('/order-online')}
                 className="group bg-white rounded-2xl border border-stone-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer p-3"
               >
                 <div className="aspect-square rounded-xl overflow-hidden">

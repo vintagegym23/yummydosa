@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Users, TrendingUp, Phone, MessageCircle } from 'lucide-react';
+import { MapPin, Users, TrendingUp, Phone, MessageCircle, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PageHero } from '../components/layout/PageHero';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
@@ -99,7 +99,11 @@ export default function FranchisePage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#D9531E] block mb-2">ENQUIRE</span>
             <h2 className="text-3xl font-extrabold tracking-tight text-stone-900">Start the Conversation</h2>
             <p className="text-stone-500 text-sm mt-2">
-              Or call {BUSINESS.franchiseContact.phone} directly.
+              Or call {BUSINESS.franchiseContact.phone}, or email{' '}
+              <a href={`mailto:${BUSINESS.franchiseContact.email}`} className="font-semibold text-[#133527] hover:text-[#D9531E] underline underline-offset-2">
+                {BUSINESS.franchiseContact.email}
+              </a>
+              .
             </p>
           </Reveal>
 
@@ -142,6 +146,13 @@ export default function FranchisePage() {
             >
               <Phone className="w-4 h-4" />
               <span>Call {BUSINESS.franchiseContact.phone}</span>
+            </a>
+            <a
+              href={`mailto:${BUSINESS.franchiseContact.email}?subject=${encodeURIComponent('Franchise enquiry')}`}
+              className="w-full py-3 rounded-full border-2 border-[#D9531E] text-[#D9531E] font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#D9531E] hover:text-white transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Email {BUSINESS.franchiseContact.email}</span>
             </a>
             <AnimatePresence>
               {sent && (

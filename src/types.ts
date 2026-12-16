@@ -62,6 +62,8 @@ export interface JobOpening {
   employment?: 'Full-Time' | 'Part-Time';
   /** Gross annual salary in GBP: a single figure, or a range when `max` is given. */
   salary?: { min: number; max?: number };
+  /** Shown instead of a figure when the advert gives none, e.g. "Competitive salary". Not sent to Google. */
+  salaryText?: string;
   hoursPerWeek?: number;
   reportsTo?: string;
   requirements?: string[];

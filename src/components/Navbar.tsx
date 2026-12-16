@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu as MenuIcon, X, ChevronDown } from 'lucide-react';
+import { Phone, ShoppingBag, Menu as MenuIcon, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { BrandMark } from './BrandMark';
 import { StaggerGroup, StaggerItem } from './motion/Stagger';
 import { SPRING_SNAPPY, EASE_OUT } from './motion/variants';
 
-interface NavbarProps {
-  onOpenOrderModal?: () => void;
-}
 
 const EXPERIENCE_LINKS = [
   { to: '/book-a-table', label: 'Book a Table' },
@@ -51,7 +48,7 @@ const DesktopNavLink: React.FC<{ to: string; end?: boolean; children: React.Reac
   </NavLink>
 );
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenOrderModal }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
   const { pathname } = useLocation();
@@ -149,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenOrderModal }) => {
                 to="/order-online"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-600 text-white text-xs xl:text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <ShoppingBag className="w-4 h-4" />
                 <span>Order Online</span>
               </Link>
             </motion.div>
@@ -157,15 +154,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenOrderModal }) => {
 
           {/* Mobile hamburger button */}
           <div className="flex items-center gap-2 lg:hidden">
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              transition={SPRING_SNAPPY}
-              onClick={onOpenOrderModal}
-              className="sm:hidden inline-flex items-center p-2 rounded-full bg-emerald-600 text-white shadow-sm"
-              aria-label="Order via WhatsApp"
-            >
-              <MessageCircle className="w-4 h-4 fill-current" />
-            </motion.button>
+            <motion.div whileTap={{ scale: 0.9 }} transition={SPRING_SNAPPY} className="sm:hidden">
+              <Link
+                to="/order-online"
+                className="inline-flex items-center p-2 rounded-full bg-emerald-600 text-white shadow-sm"
+                aria-label="Order Online"
+              >
+                <ShoppingBag className="w-4 h-4" />
+              </Link>
+            </motion.div>
             <motion.button
               whileTap={{ scale: 0.9 }}
               transition={SPRING_SNAPPY}
@@ -235,18 +232,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenOrderModal }) => {
                   <Phone className="w-4 h-4" />
                   <span>Call {RESTAURANT_INFO.displayPhone}</span>
                 </motion.a>
-                <motion.button
-                  whileTap={{ scale: 0.96 }}
-                  transition={SPRING_SNAPPY}
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    if (onOpenOrderModal) onOpenOrderModal();
-                  }}
-                  className="w-full text-center py-2.5 rounded-full bg-emerald-600 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current" />
-                  <span>Order on WhatsApp</span>
-                </motion.button>
+                <motion.div whileTap={{ scale: 0.96 }} transition={SPRING_SNAPPY}>
+                  <Link
+                    to="/order-online"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full text-center py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Order Online</span>
+                  </Link>
+                </motion.div>
               </motion.div>
             </div>
           </motion.div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink, TrainFront } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PageHero } from '../components/layout/PageHero';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
@@ -47,6 +47,10 @@ export default function ContactPage() {
               <div>
                 <h2 className="font-bold text-stone-900 text-sm">Address</h2>
                 <p className="text-stone-600 text-sm mt-1">{BUSINESS.address.full}</p>
+                <span className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-bold">
+                  <TrainFront className="w-3.5 h-3.5" />
+                  {BUSINESS.address.stationWalk}
+                </span>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -62,9 +66,14 @@ export default function ContactPage() {
               <Mail className="w-5 h-5 text-[#D9531E] shrink-0 mt-0.5" />
               <div>
                 <h2 className="font-bold text-stone-900 text-sm">Email</h2>
-                <a href={`mailto:${BUSINESS.email}`} className="text-stone-600 text-sm mt-1 block hover:text-[#D9531E]">
-                  {BUSINESS.email}
-                </a>
+                <p className="text-stone-600 text-sm mt-1">
+                  General enquiries:{' '}
+                  <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#D9531E]">{BUSINESS.email}</a>
+                </p>
+                <p className="text-stone-600 text-sm mt-1">
+                  Orders, feedback &amp; support:{' '}
+                  <a href={`mailto:${BUSINESS.supportEmail}`} className="hover:text-[#D9531E]">{BUSINESS.supportEmail}</a>
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3">

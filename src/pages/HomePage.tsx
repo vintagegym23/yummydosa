@@ -10,13 +10,10 @@ import { VideoReviewsSection } from '../components/VideoReviewsSection';
 import { ThankYouVideoSection } from '../components/ThankYouVideoSection';
 import { LocationsSection } from '../components/LocationsSection';
 import { PromoBanner } from '../components/PromoBanner';
-import { useOrderModal } from '../context/OrderModalContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { BUSINESS, SERVICES_CONTENT } from '../data/content';
 
 export default function HomePage() {
-  const { openOrderModal } = useOrderModal();
-
   useDocumentMeta();
 
   return (
@@ -27,9 +24,9 @@ export default function HomePage() {
 
       <FeatureCards />
 
-      <MenuSection onOrderWhatsApp={() => openOrderModal()} />
+      <MenuSection />
 
-      <SpecialsSection onSelectSpecial={(item) => openOrderModal(item)} />
+      <SpecialsSection />
 
       <PromoBanner
         eyebrow="BANQUET HALL"

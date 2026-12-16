@@ -1,15 +1,12 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 import { motion } from 'motion/react';
 import { DishImage } from './DishImage';
-import { RESTAURANT_INFO } from '../data/restaurantData';
 import { Reveal } from './motion/Reveal';
 import { SPRING_SNAPPY } from './motion/variants';
 
-interface FeaturedDishProps {
-  onOrderClick?: () => void;
-}
-
-export const FeaturedDish: React.FC<FeaturedDishProps> = ({ onOrderClick }) => {
+export const FeaturedDish: React.FC = () => {
   return (
     <Reveal direction="scale" duration={0.55}>
       <div
@@ -41,22 +38,15 @@ export const FeaturedDish: React.FC<FeaturedDishProps> = ({ onOrderClick }) => {
           </p>
           <div className="flex items-center gap-4 pt-2">
             <span className="text-2xl font-bold text-[#1b4332]">£8.95</span>
-            <motion.a
-              whileTap={{ scale: 0.95 }}
-              transition={SPRING_SNAPPY}
-              href={RESTAURANT_INFO.whatsappUrl}
-              onClick={(e) => {
-                if (onOrderClick) {
-                  e.preventDefault();
-                  onOrderClick();
-                }
-              }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-[#1b4332] hover:bg-[#2d6a4f] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
-            >
-              Order on WhatsApp
-            </motion.a>
+            <motion.div whileTap={{ scale: 0.95 }} transition={SPRING_SNAPPY}>
+              <Link
+                to="/order-online"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EA262A] hover:bg-[#C81E22] text-white font-bold text-sm transition-colors shadow-md"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Order Online</span>
+              </Link>
+            </motion.div>
           </div>
         </div>
       </div>

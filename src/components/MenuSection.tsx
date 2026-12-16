@@ -9,11 +9,7 @@ import { Reveal } from './motion/Reveal';
 import { StaggerGroup, StaggerItem } from './motion/Stagger';
 import { SPRING_SNAPPY } from './motion/variants';
 
-interface MenuSectionProps {
-  onOrderWhatsApp?: () => void;
-}
-
-export const MenuSection: React.FC<MenuSectionProps> = ({ onOrderWhatsApp }) => {
+export const MenuSection: React.FC = () => {
   return (
     <section
       id="menu"
@@ -81,7 +77,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onOrderWhatsApp }) => 
         </Reveal>
 
         {/* Featured Dish Highlight Card */}
-        <FeaturedDish onOrderClick={onOrderWhatsApp} />
+        <FeaturedDish />
       </div>
     </section>
   );

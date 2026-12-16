@@ -20,11 +20,17 @@ export const BUSINESS = {
     postcode: 'IG1 4NH',
     country: 'United Kingdom',
     full: '68 Cranbrook Rd, Cranbrook, Ilford, IG1 4NH, United Kingdom',
+    stationWalk: '2 Mins walk from Ilford Station',
   },
   phoneDisplay: '020 8637 3026',
   phoneIntl: '+44 20 8637 3026',
   phoneDigits: '442086373026',
-  email: 'info@yummydosarestaurant.co.uk',
+  /** WhatsApp number for bookings, orders and all enquiries (the landline above can't receive WhatsApp). */
+  whatsapp: { display: '+44 7776 675146', digits: '447776675146' },
+  /** General enquiries (footer, contact page, bookings, Google listing). */
+  email: 'info@yummydosarestaurant.uk',
+  /** Customer support: order problems, feedback and complaints. */
+  supportEmail: 'support@yummydosarestaurant.uk',
   hours: [
     { days: 'Monday – Friday', time: '8:00 AM – 11:00 PM' },
     { days: 'Saturday – Sunday', time: '9:00 AM – 11:00 PM' },
@@ -33,13 +39,16 @@ export const BUSINESS = {
     days: 'Saturday & Sunday',
     time: '9:00 AM – 11:30 AM',
   },
-  franchiseContact: { phone: '+44 7525 795805' },
+  franchiseContact: { phone: '+44 7776 675146', email: 'franchise@yummydosarestaurant.uk' },
   banquetContact: { name: 'Mr. Venkat', phone: '+44 7776 675146' },
   recruitmentContact: {
     name: 'Karthikeyan Madanagopal',
+    /** Job applications only: WhatsApp "Apply" buttons on the Careers page. */
     phone: '+44 7525 795805',
-    email: 'info@yummydosarestaurant.co.uk',
+    email: 'hr@yummydosarestaurant.uk',
   },
+  /** Site-wide highlight strip at the very top of every page. */
+  parkingOffer: { headline: 'Free Parking for Dine-In', detail: 'on bills over £30 (max 2 hrs). T&Cs apply.' },
   googleRating: { score: 4.7, reviewCount: 2826 },
   mapsQuery: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Yummy Dosa, 68 Cranbrook Rd, Ilford IG1 4NH'),
 };
@@ -47,16 +56,14 @@ export const BUSINESS = {
 
 /**
  * WhatsApp numbers (digits only, international format) that receive each
- * enquiry form's message. These replace the earlier temporary test number:
- * - franchise -> franchiseContact (the number the test pointed at already)
- * - banquet & catering -> banquetContact, Mr. Venkat (07776 675146 is also the
- *   "Catering enquiries" number on the client's printed menu)
+ * enquiry form's message. All forms now go to the restaurant's WhatsApp number,
+ * +44 7776 675146 (also the "Catering enquiries" number on the printed menu).
  * Change a number here to re-route that form.
  */
 export const ENQUIRY_WHATSAPP = {
-  banquet: '447776675146',
-  catering: '447776675146',
-  franchise: '447525795805',
+  banquet: BUSINESS.whatsapp.digits,
+  catering: BUSINESS.whatsapp.digits,
+  franchise: BUSINESS.whatsapp.digits,
 } as const;
 
 /**
@@ -330,6 +337,7 @@ export const JOB_OPENINGS: JobOpening[] = [
       'Yummy Dosa is entering an exciting phase of business growth and is actively looking to expand its restaurant network across the United Kingdom. As part of our ambitious expansion strategy, we are seeking a dynamic, commercially driven and results-oriented Business Development Executive to identify new business opportunities, attract potential investors and franchise partners, and drive the continued growth of our brand across the UK.\n\n' +
       'The successful candidate will play a key role in developing expansion strategies, exploring new markets, building strong business relationships and increasing the company’s market presence and commercial performance.',
     employment: 'Full-Time',
+    salaryText: 'Competitive salary',
     responsibilities: [
       'Business Expansion: Identify and develop new business opportunities, potential markets and suitable locations to support Yummy Dosa’s restaurant expansion across the UK.',
       'Investor Acquisition: Identify, approach and engage with prospective investors, franchise partners and business associates to support the company’s expansion plans.',
@@ -388,7 +396,7 @@ export const JOB_OPENINGS: JobOpening[] = [
       'Yummy Dosa Ltd is an Equal Opportunities Employer.',
     ],
     location: 'Yummy Dosa Ltd, 68 Cranbrook Road, Ilford, IG1 4NH',
-    contact: { email: 'yummydosaltd@gmail.com' },
+    contact: { email: BUSINESS.recruitmentContact.email },
     datePosted: '2026-11-13',
   },
   {
@@ -493,6 +501,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: 'waiter',
     title: 'Waiter',
     summary: 'Front-of-house role welcoming guests, taking orders and keeping our busy dining room running smoothly.',
+    salaryText: 'Competitive salary',
     responsibilities: [
       'Greeting and seating guests',
       'Taking food and drink orders accurately',
@@ -509,6 +518,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     id: 'waitress',
     title: 'Waitress',
     summary: 'Front-of-house role giving guests a warm welcome and friendly, attentive table service.',
+    salaryText: 'Competitive salary',
     responsibilities: [
       'Greeting and seating guests',
       'Taking food and drink orders accurately',

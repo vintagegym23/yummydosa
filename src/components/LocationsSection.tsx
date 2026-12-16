@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Navigation, MapPin, Phone, Clock } from 'lucide-react';
+import { Navigation, MapPin, Phone, Clock, TrainFront } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BUSINESS } from '../data/content';
 import { Reveal } from './motion/Reveal';
@@ -68,6 +68,10 @@ export const LocationsSection: React.FC<LocationsSectionProps> = ({ onOpenMap })
                 <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
                 <span>{BUSINESS.address.full}</span>
               </p>
+              <span className="mt-2 ml-6 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-300/15 text-amber-200 border border-amber-300/30 text-xs font-bold">
+                <TrainFront className="w-3.5 h-3.5" />
+                {BUSINESS.address.stationWalk}
+              </span>
               <p className="text-sm text-stone-200 mt-2 flex items-center gap-2">
                 <Phone className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>{BUSINESS.phoneDisplay}</span>

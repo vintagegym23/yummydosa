@@ -7,6 +7,7 @@ import { StaggerGroup, StaggerItem } from './motion/Stagger';
 import { SPRING_SNAPPY, EASE_OUT } from './motion/variants';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { heroSrcSet } from './heroSrcSet';
+import { TypedHeadline } from './TypedHeadline';
 
 interface HeroProps {
   onViewSpecials?: () => void;
@@ -114,18 +115,24 @@ export const Hero: React.FC<HeroProps> = ({ onViewSpecials }) => {
           {/* Headline */}
           <StaggerItem direction="up">
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
-              <span className="relative inline-block text-white w-fit">
-                Dosas
-                <motion.span
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.6, delay: 0.9, ease: EASE_OUT }}
-                  className="absolute -bottom-2 left-0 h-1.5 w-24 rounded-full bg-[#D9531E] origin-left"
-                />
-              </span>
-              <span className="font-script italic text-[#E5A33D]"> for</span>
-              <br />
-              <span className="text-white">Happier Days</span>
+              <TypedHeadline
+                segments={[
+                  {
+                    text: 'Dosas',
+                    className: 'text-white',
+                    decoration: (
+                      <motion.span
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 0.4, ease: EASE_OUT }}
+                        className="absolute -bottom-2 left-0 h-1.5 w-24 rounded-full bg-[#D9531E] origin-left"
+                      />
+                    ),
+                  },
+                  { text: ' for', className: 'font-script italic text-[#E5A33D]' },
+                  { text: 'Happier Days', className: 'text-white', break: true },
+                ]}
+              />
             </h1>
           </StaggerItem>
 

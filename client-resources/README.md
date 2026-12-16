@@ -26,7 +26,7 @@ Promotional material supplied by the Yummy Dosa client. These files are **refere
 | Delivery partners | Just Eat, Uber Eats, Deliveroo | morning buffet, lunch |
 | Socials shown | Instagram, Facebook, TikTok, Google | catering menu |
 
-> **Differs from the site today:** the site uses `info@yummydosarestaurant.co.uk` (`src/data/content.ts`), and +44 7424 616 146 doesn't appear anywhere on the site. Check with the client which contact details are current.
+> **Differs from the site today:** the site uses `info@yummydosarestaurant.uk` (`src/data/content.ts`), and +44 7424 616 146 doesn't appear anywhere on the site. Check with the client which contact details are current.
 
 Taglines used: "Good Food Brings People Together", "Authentic Taste, Happy Moments", "Traditional Food, Unforgettable Events", "Authentic South Indian Food for Every Occasion", "100% Pure Veg".
 
@@ -108,7 +108,7 @@ A 12-page printed menu.
     - Orders can't be cancelled once placed.
   - **Free parking:** above £30, for up to 2 hrs. Nearby car parks: Citipark Clements Rd (0.2m), Exchange Ilford Havelock St (0.5m), Ilford Lane 1 Howard Rd (0.3m), SS Peter & Paul 342 High Rd (0.8m).
 - **Contact details on this menu:**
-  - Website: www.yummydosarestaurant.co.uk
+  - Website: www.yummydosarestaurant.uk
   - Email: yummydosailford@gmail.com. This is a third email address, different from both the site and the earlier flyers.
   - Catering enquiries: 07776 675146
 

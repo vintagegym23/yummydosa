@@ -15,7 +15,7 @@ export const RESTAURANT_INFO = {
   displayPhone: BUSINESS.phoneDisplay,
   phoneIntl: BUSINESS.phoneIntl,
   email: BUSINESS.email,
-  whatsappUrl: `https://wa.me/${BUSINESS.phoneDigits}`,
+  whatsappUrl: `https://wa.me/${BUSINESS.whatsapp.digits}`,
   hours: BUSINESS.hours,
   hoursShort: 'Mon–Fri 8AM–11PM · Sat–Sun 9AM–11PM',
   heroBg: '/images/hero-bg.webp',

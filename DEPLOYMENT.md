@@ -9,7 +9,7 @@ pre-filled message, ordering is the embedded PocketOrder page, and maps are a Go
 
 | Variable | Required? | Value |
 | --- | --- | --- |
-| `VITE_SITE_URL` | **Set it** | The live domain, e.g. `https://www.yummydosarestaurant.co.uk` (https, no trailing slash). Used for canonical URLs, the sitemap, Open Graph and structured data. Defaults to `https://www.yummydosarestaurant.co.uk` if unset. |
+| `VITE_SITE_URL` | **Set it** | The live domain, e.g. `https://www.yummydosarestaurant.uk` (https, no trailing slash). Used for canonical URLs, the sitemap, Open Graph and structured data. Defaults to `https://www.yummydosarestaurant.uk` if unset. |
 | `PRODUCTION_BRANCH` | Optional | Branch that may be indexed by search engines. Default `main`. Every other branch builds as **noindex**. |
 | `SEO_NOINDEX` | Optional | `true` keeps even the production branch out of search engines (e.g. before launch). |
 

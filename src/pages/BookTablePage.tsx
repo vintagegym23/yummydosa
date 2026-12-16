@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Leaf, Sparkles, Users, MapPin, Phone, Clock, MessageCircle } from 'lucide-react';
+import { Leaf, Sparkles, Users, MapPin, Phone, Clock, MessageCircle, TrainFront } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PageHero } from '../components/layout/PageHero';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
@@ -153,6 +153,7 @@ export default function BookTablePage() {
                 <MapPin className="w-4 h-4 text-[#D9531E]" /> Location
               </h3>
               <p className="text-sm text-stone-600 mb-3">{BUSINESS.address.full}</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
                 href={BUSINESS.mapsQuery}
                 target="_blank"
@@ -161,6 +162,11 @@ export default function BookTablePage() {
               >
                 Get Directions →
               </a>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-bold">
+                <TrainFront className="w-3.5 h-3.5" />
+                {BUSINESS.address.stationWalk}
+              </span>
+              </div>
             </div>
             <div className="bg-white rounded-3xl border border-stone-100 shadow-sm p-6">
               <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
